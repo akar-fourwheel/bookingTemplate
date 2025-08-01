@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Booking and Commitment Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 10.5px;
+            margin: 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            line-height:1.2;
+        }
+
+        .form-container {
+            background-color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, white 0%, #b6dcff 100%);
+            color: rgb(21, 21, 124);
+            padding: 8px 15px;
+            margin: 0;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .form-content {
+            padding: 12px;
+        }
+
+        .form-row {
+            display: flex;
+            margin-bottom: 0.5px;
+        }
+
+        .form-row.combined {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .form-line {
+          display: flex;
+        }
+        
+        .form-row:last-child {
+            border-bottom: 1px solid gray;
+        }
+
+        .form-cell {
+            padding: 3px 4px;
+            flex: 1.2;
+            min-height: 22px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-cell:last-child {
+            border-right: none;
+        }
+
+        .form-cell.header-cell {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .border-top{border-top: 1px solid gray;}
+        
+        .border-left{border-left: 1px solid gray;}
+        
+        .border-bottom{border-bottom: 1px solid gray;}
+        
+        .border-right{border-right: 1px solid gray;}
+
+        .margin-top{
+            margin-top: 2px;
+        }
+
+        .form-cell.label {
+            font-weight: bold;
+            flex: 0 0 80px;
+        }
+
+        .form-cell.narrow {
+            flex: 0 0 90px;
+        }
+
+        .form-cell.wide {
+            flex: 1.4;
+        }
+
+        .section-header {
+            background-color: #d0d0d0;
+            font-weight: bold;
+            padding: 5px 6px;
+            border: 1px solid #000;
+            margin-bottom: 1px;
+            text-align:left;
+        }
+
+        .box{
+            border : 1px solid gray;
+        }
+
+        .outer-box{
+            border: 2px solid black;
+            padding:2px;
+            margin-bottom:2px;
+        }
+
+        .customer .customer-container {
+          display: flex;
+          gap: 2px; 
+        }
+        
+        .customer .box {
+          width: 50%;
+          display: flex;
+          flex-direction: column;
+        }
+        
+        .customer .form-row {
+          display: flex;
+          width: 100%;
+        }
+        
+        .customer .form-cell {
+          flex: 1;
+          padding: 2px;
+          min-height: 16px;
+          display: flex;
+          align-items: center;
+          border-top: 1px solid gray;
+        }
+        
+        .customer .form-cell:first-child {
+          border-left: none;
+        }
+        
+        .customer .form-row:first-child .form-cell {
+          border-top: none;
+        }
+
+        /* Commercial Section */
+        .commercial-section {
+            display: flex;
+            border: 1px solid gray;
+        }
+        
+        .commercial-column {
+            flex: 1;
+            border-right: 1px solid gray;
+        }
+        
+        .commercial-column:last-child {
+            border-right: none;
+        }
+        
+        .commercial-header {
+            margin: 0;
+            border: none;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 5px;
+            font-weight: bold;
+            border-bottom: 1px solid gray;
+        }
+        
+        .commercial-row {
+            display: flex;
+            border-bottom: 1px solid gray;
+            margin: 0;
+        }
+        
+        .commercial-row:last-child {
+            border-bottom: none;
+        }
+        
+        .commercial-row.header {
+            font-weight: bold;
+            background-color: #f9f9f9;
+        }
+        
+        .commercial-cell {
+            flex: 1;
+            padding: 4px 6px;
+            border-right: 1px solid gray; 
+            box-sizing: border-box;
+        }
+        
+        .commercial-cell:last-child {
+            border-right: none;
+        }
+        
+        .commercial-label {
+            flex: 1;
+            font-weight: bold;
+            border-right: 1px solid gray;
+        }
+        
+        .commercial-small {
+            flex:1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            font-size: 9px; 
+            gap: 1px;    
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 2px;       
+            line-height: 1; 
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 10px;
+            height: 10px;
+            margin: 0;
+        }
+
+        .commercial-row.deductions-column .commercial-cell {
+            padding-top: 2.1px;
+            padding-bottom: 8px;
+        }
+
+        /* Payment Section */
+       .box-container {
+            display: flex;
+            margin-bottom: 1px;
+            padding-right:2px;
+            gap:3px;
+        }
+
+        .box-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-bottom:1px solid gray;
+        }
+
+        .box-column:first-child {
+            flex: 0 0 30%;
+        }
+
+        .box-column:last-child {
+            flex: 0 0 70%;
+            border-right: none;
+        }
+
+
+        .box-body {
+            flex: 1;
+            padding: 0;
+        }
+
+        .payment-table {
+            width: 100%;
+            height:100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .payment-table td,
+        .payment-table th {
+            border: 1px solid gray;
+            padding: 4px 6px;
+            text-align: left;
+            font-size: 9px;
+            vertical-align: top;
+            border-bottom:none;
+        }
+
+        .payment-table th {
+            font-weight: bold;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+
+        .payment-table td {
+            height: 24px;
+        }
+
+        /* Terms section */
+        .terms-section {
+            margin-top: 6px;
+            font-size: 8px;
+            line-height: 1.15;
+            padding: 6px;
+        }
+
+        .terms-heading{
+            text-align: center;
+        }
+        
+        .terms-content{
+            text-align:justify;
+        }
+
+        /* Signature section */
+        .signature-section {
+            margin: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-box {
+            width: 200px; 
+            height: 22px; 
+            border: 1px solid gray;
+            margin: 6px 0;
+        }
+
+        .signature-content {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .form-container {
+                box-shadow: none;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="header">
+            <h1>ORDER BOOKING <br>AND COMMITMENT FORM</h1>
+        </div>
+
+        <div class="form-content">
+            <!-- First Row -->
+            <div class="form-row outer-box">
+                <div class="form-cell label">Booking Order Ref. Number:</div>
+                <div class="form-cell wide"></div>
+                <div class="form-cell label border-left">Booking Date:</div>
+                <div class="form-cell"></div>
+                <div class="form-cell label border-left">Customer Advisor Name:</div>
+                <div class="form-cell"></div>
+            </div>
+
+            <div class="outer-box">
+                <!-- Customer Info Section -->
+                <div class="section-header">Customer Info and Booking Details</div>
+                
+                <div class="form-row combined box">    
+                    <div class="form-line border-bottom">
+                        <div class="form-cell label">Full Name:</div>
+                        <div class="form-cell wide" colspan="5"></div>
+                    </div>
+                    
+                   <div class="form-line">
+                       <div class="form-cell label">S/O or D/O:</div>
+                       <div class="form-cell wide" colspan="5"></div>
+                    </div>
+                </div>
+                
+                <!-- Address section -->
+                <div class="customer">
+                    <div class="customer-container">
+                        <div class="box">
+                            <div class="form-row">
+                                <div class="form-cell label">Registration address:</div>
+                                <div class="form-cell full"></div>
+                            </div>
+                            
+                            <div class="form-cell full" style="border-left:none"></div>
+                            
+                            <div class="form-row">
+                                <div class="form-cell label">City:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">Pin Code:</div>
+                                <div class="form-cell"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                            <div class="form-cell label">Mobile Number:</div>
+                            <div class="form-cell"></div>
+                            <div class="form-cell label border-left">Phone Number:</div>
+                            <div class="form-cell"></div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="form-row">
+                            <div class="form-cell label">Correspondance Address:</div>
+                            <div class="form-cell full"></div>
+                        </div>
+                        
+                        <div class="form-cell full" style="border-left:none"></div>
+                        
+                        <div class="form-row">
+                            <div class="form-cell label">City:</div>
+                            <div class="form-cell"></div>
+                            <div class="form-cell label border-left">Pin Code:</div>
+                            <div class="form-cell"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-cell label">Mobile Number:</div>
+                            <div class="form-cell"></div>
+                            <div class="form-cell label border-left">Phone Number:</div>
+                            <div class="form-cell"></div>
+                        </div>
+                    </div>  
+                </div>
+            </div>
+            
+            
+            <div class="customer">
+                <div class="customer-container">
+                    <div class="box" style="border-top:none">
+                        <div class="form-row">
+                            <div class="form-cell label">E-mail Id:</div>
+                        </div>
+                        <div class="form-row" style="border-bottom:none">
+                            <div class="form-cell label">PAN Number:</div>
+                            <div class="form-cell"></div>
+                            <div class="form-cell label">GST Number:</div>
+                            <div class="form-cell"></div>
+                        </div>
+                    </div>
+                    <div class="box" style="border-top:none">
+                        <div class="form-row">
+                            <div class="form-cell label">Company Name:</div>
+                            <div class="form-cell"></div>
+                            <div class="form-cell label">Designation:</div>
+                            <div class="form-cell"></div>
+                            
+                        </div>
+                        <div class="form-row" style="border-bottom:none">
+                            <div class="form-cell label">Intended Application:</div>
+                            <div class="form-cell"></div>
+                            <div class="form-cell label">DOB Details:</div>
+                            <div class="form-cell"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row box margin-top">
+                <div class="form-cell label">Model/Variant/Colour:</div>
+                <div class="form-cell wide"></div>
+                <div class="form-cell label border-left">Customer/Company PO No.:</div>
+                <div class="form-cell wide"></div>
+            </div>
+            </div>
+        
+            <!-- Commercial Details Section -->
+            <div class="outer-box">
+            <div class="section-header">Commercial Details</div>
+            <div class="commercial-section">
+                <div class="commercial-column">
+                    <div class="commercial-header">Receivables from Customer</div>
+            
+                    <div class="commercial-row">
+                        <div class="commercial-cell commercial-label">Particulars</div>
+                        <div class="commercial-cell">Applicable (Y/N)</div>
+                        <div class="commercial-cell">Amount (Rs.)</div>
+                    </div>
+            
+                    <div class="commercial-row">
+                        <div class="commercial-cell">Ex-Showroom Price</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+            
+                    <div class="commercial-row">
+                        <div class="commercial-cell">Insurance Amount</div>
+                        <div class="commercial-cell">
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="zero-dep">
+                                    <label for="zero-dep">with Zero dep</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="without-zero">
+                                    <label for="without-zero">without Zero dep</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="commercial-cell"></div>
+                    </div>
+            
+                    <div class="commercial-row">
+                        <div class="commercial-cell">Accessories Amount</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">VAS Amount</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">Extended Warranty Charges</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">AMC Amount</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">Road Tax and Registration Amount</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">Taxes and Levies</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+            
+                    <div class="commercial-row">
+                        <div class="commercial-cell commercial-label" style="font-size:11px">Total Receivable Amount (Rs.)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                </div>
+            
+                <div class="commercial-column">
+                    <div class="commercial-header">Deductions</div>
+            
+                    <div class="commercial-row">
+                        <div class="commercial-cell commercial-label">Particulars</div>
+                        <div class="commercial-cell commercial-small">Applicable (Y/N)</div>
+                        <div class="commercial-cell">Amount (Rs.)</div>
+                    </div>
+            
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">Exchange Vehicle Valuation Amount</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">Exchange Discount</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">Consumer Scheme</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">Corporate Offer</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row  deductions-column">
+                        <div class="commercial-cell">Other/Schemes, if any</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row  deductions-column">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column"> 
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row deductions-column">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                    <div class="commercial-row">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+            
+                    <div class="commercial-row" style="font-size:11px">
+                        <div class="commercial-cell commercial-label" >Total Deductions (Rs.)</div>
+                        <div class="commercial-cell commercial-small"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+            
+
+            <!-- Financing Details -->
+             <div class="outer-box">
+                 <div class="section-header">Financing Details</div>
+                 <div class="form-row box">
+                     <div class="form-cell label">Financed by:</div>
+                     <div class="form-cell"></div>
+                     <div class="form-cell label border-left">Finance Amount (Rs.):</div>
+                     <div class="form-cell"></div>
+                     <div class="form-cell label border-left">Down Payment (Rs.):</div>
+                     <div class="form-cell"></div>
+                     <div class="form-cell label border-left">Tenure & EMI:</div>
+                     <div class="form-cell"></div>
+                </div>
+            </div>
+
+            <!-- Exchange Details -->
+            <div class="outer-box">
+                <div class="section-header">Exchange Details</div>
+                <div class="form-row box">
+                    <div class="form-cell label">Car Model:</div>
+                    <div class="form-cell"></div>
+                    <div class="form-cell label border-left">Make:</div>
+                    <div class="form-cell"></div>
+                    <div class="form-cell label border-left">Manufacturing Year:</div>
+                    <div class="form-cell"></div>
+                    <div class="form-cell label border-left">Valuation Amount (Rs.):</div>
+                    <div class="form-cell"></div>
+                </div>
+            </div>
+
+            <div class="outer-box">
+                <div class="box-container">
+                    <!-- Delivery Details -->
+                    <div class="box-column">
+                        <div class="section-header">Delivery Details</div>
+                        <div class="box-body">
+                            <table class="payment-table">
+                                <tr>
+                                    <th colspan="2" style="text-align: left;">Delivery Location</th>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                </tr>
+                                <tr>
+                                    <th colspan="2" style="text-align: left;">
+                                        Expected Delivery Date (EDD)<br>
+                                        communicated and agreed by Customer
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                </tr>
+                                <tr>
+                                    <th colspan="2" style="text-align: left;">Special Instructions, if Any</th>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                
+                    <!-- Payment Details -->
+                    <div class="box-column">
+                        <div class="section-header">Payment Details</div>
+                        <div class="box-body">
+                            <table class="payment-table">
+                                <thead>
+                                    <tr>
+                                        <th>Payment Mode</th>
+                                        <th>Reference No.</th>
+                                        <th>Amount (Rs.)</th>
+                                        <th>Dealer Receipt No.</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+
+            <!-- Change in Order -->
+             <div class="outer-box">
+                <div class="section-header">Change in Order after booking, if any</div>
+                <div class="form-row box">
+                    <div class="form-cell label">Date of Change</div>
+                    <div class="form-cell"></div>
+                    <div class="form-cell label border-left">Changed Model/Variant/Colour</div>
+                    <div class="form-cell wide"></div>
+                    <div class="form-cell label border-left">Revised EDD Communicated</div>
+                    <div class="form-cell"></div>
+                </div>
+            </div>
+
+            <!-- Vehicle Allotment Details -->
+            <div class="outer-box">
+                <div class="section-header">Vehicle Allotment Details (For Dealer use Only)</div>
+                <div class="form-row box">
+                    <div class="form-cell label">Chassis No.</div>
+                    <div class="form-cell wide"></div>
+                    <div class="form-cell label border-left">Engine No.:</div>
+                    <div class="form-cell"></div>
+                    <div class="form-cell label border-left">Date of Allotment:</div>
+                    <div class="form-cell"></div>
+                </div>
+            </div>
+
+            <div class="outer-box">
+                <div class="form-row box">
+                    <div class="form-cell label">Delivery Delay Reason, if applicable</div>
+                    <div class="form-cell wide" colspan="7"></div>
+                </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="terms-section">
+                <div class="terms-heading"><strong>Terms of Sale</strong></div><br>
+                <div class="terms-content">
+                    1) Prices are current Ex-Showroom Prices. 2) Buyers will have to pay prices prevailing at the time of
+                    invoicing. 3) Optionals, accessories, insurance, registration, taxes, octroi, other levies etc. will be 
+                    charged extra as applicable. 4) Prices are for current specifications and are subject to change without notice.
+                    5) Prices and additional charges as above will have to be paid completely, to conclude the sales. 6) Payment for
+                    all the above items will be by Cheque/Online Transfer/Demand Draft in favour of the concerned dealership. 7) 
+                    Finance is at the sole discretion of the Financier. 8) Finance and Insurance are done by third party service
+                    providers. Dealership is only the facilitator. Customers are advised to be in direct contact with the 
+                    Financier/Insurance service provider for their T&C etc. for the aforesaid services. 9) Adherence to delivery 
+                    date is subject to timely submission of documents and timely paument by the buyer and may get affected due to 
+                    causes outside dealer's control. 10) Acceptance of advance/deposits by seller is merely an indication of an intention 
+                    to sell and does not result into a contract of sale. 11) All disputes arising between the parties hereto shall be referred 
+                    to arbitration according to arbitration laws of the country. 12) Only the Courts of local jurisdiction, where the dealership
+                    is located, shall have jurisdiction in any proceedings relating to this contract. 13) The company shall not be liable due to 
+                    any prevention, hindrance, or delay in manufacture, delivery of vehicles or accessories/optionals due to shortage of material,
+                    strike, riot, civil commotion, accident machinery breakdown, goverment policies, acts of god and nature, and all events beyond
+                    the control of the company. 14) The seller shall have a general lien on the goods for all the money due to the seller from the buyer 
+                    on account of this, or any other transaction. 15) GST as applicable. 16) This is to inform all our esteemed customers that any advance
+                    payments for purchase of vehicles made by them to us are our own liability and our Principal M/s Tata Motors Passenger Vehicles
+                    Limited "TMPVL" is in no way, implicitly or explicitly, responsible for any vicarious liability for the refund of advance or delivery
+                    of vehicles thereof, as they deal with us on a Principal to Principal basis.
+                    <br></br>
+                    <strong>Undertaking :</strong> I/We,{{name/company}}, explicitly solicit calls and messages via whatsapp and other 
+                    medium & am/are allowing TMPVL, its authorized dealerships & its partners to share my personal information to third parties for product 
+                    promotion or offering of rewards/services etc. to me. I/We have carefully read, understood and accept the "Terms of Sale" printed on this
+                    form and agree to all of them. 
+                </div>
+               
+            </div>
+
+            <!-- Signature Section -->
+            <div class="signature-section">
+                <div>
+                    <div class="signature-box"></div>
+                    <div class="signature-content">Customer Signature & date</div>
+                </div>
+                <div>
+                    <div class="signature-box"></div>
+                    <div class="signature-content">Customer Advisor Signature & date</div>
+                </div>
+                <div>
+                    <div class="signature-box"></div>
+                    <div class="signature-content">Team Leader Signature & date</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
