@@ -92,8 +92,11 @@
         }
 
         .form-cell.label {
-            font-weight: bold;
             flex: 0 0 80px;
+        }
+
+        .form-cell.label.reason {
+            flex: 0 0 200px;
         }
 
         .form-cell.narrow {
@@ -159,92 +162,57 @@
         /* Commercial Section */
         .commercial-section {
             display: flex;
+            flex-direction: column;
             border: 1px solid gray;
         }
-        
-        .commercial-column {
-            flex: 1;
-            border-right: 1px solid gray;
-        }
-        
-        .commercial-column:last-child {
-            border-right: none;
-        }
-        
-        .commercial-header {
-            margin: 0;
-            border: none;
-            background-color: #f0f0f0;
-            text-align: center;
-            padding: 5px;
-            font-weight: bold;
-            border-bottom: 1px solid gray;
-        }
-        
-        .commercial-row {
+
+        .commercial-row-pair {
             display: flex;
             border-bottom: 1px solid gray;
-            margin: 0;
         }
-        
-        .commercial-row:last-child {
+
+        .commercial-row-pair:last-child {
             border-bottom: none;
         }
-        
-        .commercial-row.header {
-            font-weight: bold;
-            background-color: #f9f9f9;
-        }
-        
+
         .commercial-cell {
             flex: 1;
-            padding: 4px 6px;
-            border-right: 1px solid gray; 
-            box-sizing: border-box;
+            border-right: 1px solid gray;
+            display: flex;
+            padding: 0px 2px;
+            align-items: center;
+            min-height: 28px;
         }
-        
+
         .commercial-cell:last-child {
             border-right: none;
         }
-        
-        .commercial-label {
-            flex: 1;
+
+        .commercial-cell.commercial-label {
             font-weight: bold;
-            border-right: 1px solid gray;
         }
-        
-        .commercial-small {
-            flex:1;
+
+        .commercial-row-pair.header-row {
+            font-weight: bold;
+            background-color: #f0f0f0;
+            text-align: center;
         }
-        
+
         .checkbox-group {
             display: flex;
             flex-direction: column;
-            font-size: 9px; 
-            gap: 1px;    
         }
 
         .checkbox-item {
             display: flex;
             align-items: center;
-            gap: 2px;       
-            line-height: 1; 
-            margin: 0;
-            padding: 0;
         }
 
-        .checkbox-item input[type="checkbox"] {
-            width: 10px;
-            height: 10px;
-            margin: 0;
+        input[type="checkbox"] {
+            transform: scale(0.9);
         }
-
-        .commercial-row.deductions-column .commercial-cell {
-            padding-top: 2.1px;
-            padding-bottom: 8px;
-        }
-
-        /* Payment Section */
+        
+        /* Delivery and Payment Section */
        .box-container {
             display: flex;
             margin-bottom: 1px;
@@ -286,13 +254,12 @@
             border: 1px solid gray;
             padding: 4px 6px;
             text-align: left;
-            font-size: 9px;
+            font-weight:100;
             vertical-align: top;
             border-bottom:none;
         }
 
         .payment-table th {
-            font-weight: bold;
             background-color: #f0f0f0;
             text-align: center;
         }
@@ -318,24 +285,17 @@
         }
 
         /* Signature section */
-        .signature-section {
-            margin: 8px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .signature-box {
-            width: 200px; 
-            height: 22px; 
-            border: 1px solid gray;
-            margin: 6px 0;
-        }
-
-        .signature-content {
+        .signature-section.digital-note {
+            margin-top: 20px;
+            padding: 8px;
+            border: 1px dashed #999;
             text-align: center;
-            font-weight: bold;
-            margin-top: 6px;
+            font-size: 14px;
+            font-style: italic;
+            color: #333;
+            background-color: #f9f9f9;
         }
+
 
 
         @media print {
@@ -372,19 +332,19 @@
             <div class="outer-box">
                 <!-- Customer Info Section -->
                 <div class="section-header">Customer Info and Booking Details</div>
-                
-                <div class="form-row combined box">    
+            
+                <div class="form-row combined box">
                     <div class="form-line border-bottom">
                         <div class="form-cell label">Full Name:</div>
-                        <div class="form-cell wide" colspan="5"></div>
+                        <div class="form-cell" colspan="5"></div>
                     </div>
-                    
-                   <div class="form-line">
-                       <div class="form-cell label">S/O or D/O:</div>
-                       <div class="form-cell wide" colspan="5"></div>
+            
+                    <div class="form-line">
+                        <div class="form-cell label">S/O or D/O:</div>
+                        <div class="form-cell" colspan="5"></div>
                     </div>
                 </div>
-                
+            
                 <!-- Address section -->
                 <div class="customer">
                     <div class="customer-container">
@@ -393,108 +353,117 @@
                                 <div class="form-cell label">Registration address:</div>
                                 <div class="form-cell full"></div>
                             </div>
-                            
-                            <div class="form-cell full" style="border-left:none"></div>
-                            
+            
+                            <div class="form-row">
+                                <div class="form-cell full" style="border-left:none"></div>
+                            </div>
+            
                             <div class="form-row">
                                 <div class="form-cell label">City:</div>
                                 <div class="form-cell"></div>
                                 <div class="form-cell label border-left">Pin Code:</div>
                                 <div class="form-cell"></div>
                             </div>
-                            
+            
                             <div class="form-row">
-                            <div class="form-cell label">Mobile Number:</div>
-                            <div class="form-cell"></div>
-                            <div class="form-cell label border-left">Phone Number:</div>
-                            <div class="form-cell"></div>
+                                <div class="form-cell label">Mobile Number:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">Phone Number:</div>
+                                <div class="form-cell"></div>
+                            </div>
+            
+                            <div class="form-row">
+                                <div class="form-cell label">E-mail Id:</div>
+                                <div class="form-cell"></div>
+                               
+                            </div>
+            
+                            <!-- <div class="form-row">
+                                <div class="form-cell label">PAN Number:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">GST Number:</div>
+                                <div class="form-cell"></div>
+                            </div> -->
+            
+                            <div class="form-row" style="border-bottom:none" >
+                                <div class="form-cell label" style="padding-top:7px" >Model/Variant/Colour:</div>
+                                <div class="form-cell full"></div>
+                            </div>
+                        </div>
+            
+                        <div class="box">
+                            <div class="form-row">
+                                <div class="form-cell label">Correspondance Address:</div>
+                                <div class="form-cell full"></div>
+                            </div>
+            
+                            <div class="form-row">
+                                <div class="form-cell full" style="border-left:none"></div>
+                            </div>
+            
+                            <div class="form-row">
+                                <div class="form-cell label">City:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">Pin Code:</div>
+                                <div class="form-cell"></div>
+                            </div>
+            
+                            <div class="form-row">
+                                <div class="form-cell label">Mobile Number:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">Phone Number:</div>
+                                <div class="form-cell"></div>
+                            </div>
+            
+                            <div class="form-row">
+                                <div class="form-cell label">Company Name:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">Designation:</div>
+                                <div class="form-cell"></div>
+                            </div>
+            
+                            <div class="form-row">
+                                <div class="form-cell label ">Intended Application:</div>
+                                <div class="form-cell"></div>
+                                <div class="form-cell label border-left">DOB Details:</div>
+                                <div class="form-cell"></div>
+                            </div>
+                            <div class="form-row" style="border-bottom:none">
+                                <div class="form-cell label border-left">Customer/Company PO No.:</div>
+                                <div class="form-cell"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="box">
-                        <div class="form-row">
-                            <div class="form-cell label">Correspondance Address:</div>
-                            <div class="form-cell full"></div>
-                        </div>
-                        
-                        <div class="form-cell full" style="border-left:none"></div>
-                        
-                        <div class="form-row">
-                            <div class="form-cell label">City:</div>
-                            <div class="form-cell"></div>
-                            <div class="form-cell label border-left">Pin Code:</div>
-                            <div class="form-cell"></div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-cell label">Mobile Number:</div>
-                            <div class="form-cell"></div>
-                            <div class="form-cell label border-left">Phone Number:</div>
-                            <div class="form-cell"></div>
-                        </div>
-                    </div>  
                 </div>
             </div>
-            
-            
-            <div class="customer">
-                <div class="customer-container">
-                    <div class="box" style="border-top:none">
-                        <div class="form-row">
-                            <div class="form-cell label">E-mail Id:</div>
-                        </div>
-                        <div class="form-row" style="border-bottom:none">
-                            <div class="form-cell label">PAN Number:</div>
-                            <div class="form-cell"></div>
-                            <div class="form-cell label">GST Number:</div>
-                            <div class="form-cell"></div>
-                        </div>
-                    </div>
-                    <div class="box" style="border-top:none">
-                        <div class="form-row">
-                            <div class="form-cell label">Company Name:</div>
-                            <div class="form-cell"></div>
-                            <div class="form-cell label">Designation:</div>
-                            <div class="form-cell"></div>
-                            
-                        </div>
-                        <div class="form-row" style="border-bottom:none">
-                            <div class="form-cell label">Intended Application:</div>
-                            <div class="form-cell"></div>
-                            <div class="form-cell label">DOB Details:</div>
-                            <div class="form-cell"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="form-row box margin-top">
-                <div class="form-cell label">Model/Variant/Colour:</div>
-                <div class="form-cell wide"></div>
-                <div class="form-cell label border-left">Customer/Company PO No.:</div>
-                <div class="form-cell wide"></div>
-            </div>
-            </div>
+
         
             <!-- Commercial Details Section -->
             <div class="outer-box">
-            <div class="section-header">Commercial Details</div>
-            <div class="commercial-section">
-                <div class="commercial-column">
-                    <div class="commercial-header">Receivables from Customer</div>
+                <div class="section-header">Commercial Details</div>
+                <div class="commercial-section">
             
-                    <div class="commercial-row">
+                    <!-- Header Row -->
+                    <div class="commercial-row-pair header-row">
+                        <div class="commercial-cell commercial-label">Particulars</div>
+                        <div class="commercial-cell">Applicable (Y/N)</div>
+                        <div class="commercial-cell">Amount (Rs.)</div>
                         <div class="commercial-cell commercial-label">Particulars</div>
                         <div class="commercial-cell">Applicable (Y/N)</div>
                         <div class="commercial-cell">Amount (Rs.)</div>
                     </div>
             
-                    <div class="commercial-row">
+                    <!-- Rows -->
+                    <div class="commercial-row-pair">
                         <div class="commercial-cell">Ex-Showroom Price</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell">Exchange Vehicle Valuation Amount</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
                     </div>
             
-                    <div class="commercial-row">
+                    <div class="commercial-row-pair">
                         <div class="commercial-cell">Insurance Amount</div>
                         <div class="commercial-cell">
                             <div class="checkbox-group">
@@ -509,134 +478,94 @@
                             </div>
                         </div>
                         <div class="commercial-cell"></div>
+                        <div class="commercial-cell">Exchange Discount</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
                     </div>
             
-                    <div class="commercial-row">
+                    <div class="commercial-row-pair">
                         <div class="commercial-cell">Accessories Amount</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row">
-                        <div class="commercial-cell">VAS Amount</div>
+                        <div class="commercial-cell">Consumer Scheme</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
                     </div>
-                    <div class="commercial-row">
+            
+                    <div class="commercial-row-pair">
                         <div class="commercial-cell">Extended Warranty Charges</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
+                        <div class="commercial-cell">Corporate Offer</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
                     </div>
-                    <div class="commercial-row">
+<!--             
+                    <div class="commercial-row-pair">
+                        <div class="commercial-cell">VAS Amount</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div> -->
+            
+                    <!-- <div class="commercial-row-pair">
                         <div class="commercial-cell">AMC Amount</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div> -->
+            
+                    <div class="commercial-row-pair">
                         <div class="commercial-cell">Road Tax and Registration Amount</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
+                        <div class="commercial-cell">Other/Schemes, if any</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
                     </div>
-                    <div class="commercial-row">
+            
+                    <div class="commercial-row-pair">
                         <div class="commercial-cell">Taxes and Levies</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row">
                         <div class="commercial-cell">(Others)</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
                     </div>
             
-                    <div class="commercial-row">
-                        <div class="commercial-cell commercial-label" style="font-size:11px">Total Receivable Amount (Rs.)</div>
+                    <div class="commercial-row-pair">
+                        <div class="commercial-cell">FastTag</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell">(Others)</div>
                         <div class="commercial-cell"></div>
                         <div class="commercial-cell"></div>
                     </div>
+            
+                    <div class="commercial-row-pair">
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell">(Others)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+            
+                    <!-- Totals -->
+                    <div class="commercial-row-pair">
+                        <div class="commercial-cell commercial-label">Total Receivable Amount (Rs.)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell commercial-label">Total Deductions (Rs.)</div>
+                        <div class="commercial-cell"></div>
+                        <div class="commercial-cell"></div>
+                    </div>
+            
                 </div>
-            
-                <div class="commercial-column">
-                    <div class="commercial-header">Deductions</div>
-            
-                    <div class="commercial-row">
-                        <div class="commercial-cell commercial-label">Particulars</div>
-                        <div class="commercial-cell commercial-small">Applicable (Y/N)</div>
-                        <div class="commercial-cell">Amount (Rs.)</div>
-                    </div>
-            
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">Exchange Vehicle Valuation Amount</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">Exchange Discount</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">Consumer Scheme</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">Corporate Offer</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row  deductions-column">
-                        <div class="commercial-cell">Other/Schemes, if any</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row  deductions-column">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column"> 
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row deductions-column">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                    <div class="commercial-row">
-                        <div class="commercial-cell">(Others)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-            
-                    <div class="commercial-row" style="font-size:11px">
-                        <div class="commercial-cell commercial-label" >Total Deductions (Rs.)</div>
-                        <div class="commercial-cell commercial-small"></div>
-                        <div class="commercial-cell"></div>
-                    </div>
-                </div>
-            </div>
-
             </div>
             
 
@@ -650,8 +579,8 @@
                      <div class="form-cell"></div>
                      <div class="form-cell label border-left">Down Payment (Rs.):</div>
                      <div class="form-cell"></div>
-                     <div class="form-cell label border-left">Tenure & EMI:</div>
-                     <div class="form-cell"></div>
+                     <!-- <div class="form-cell label border-left">Tenure & EMI:</div>
+                     <div class="form-cell"></div> -->
                 </div>
             </div>
 
@@ -755,7 +684,7 @@
            
 
             <!-- Change in Order -->
-             <div class="outer-box">
+             <!-- <div class="outer-box">
                 <div class="section-header">Change in Order after booking, if any</div>
                 <div class="form-row box">
                     <div class="form-cell label">Date of Change</div>
@@ -765,10 +694,10 @@
                     <div class="form-cell label border-left">Revised EDD Communicated</div>
                     <div class="form-cell"></div>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Vehicle Allotment Details -->
-            <div class="outer-box">
+            <!-- <div class="outer-box">
                 <div class="section-header">Vehicle Allotment Details (For Dealer use Only)</div>
                 <div class="form-row box">
                     <div class="form-cell label">Chassis No.</div>
@@ -782,10 +711,10 @@
 
             <div class="outer-box">
                 <div class="form-row box">
-                    <div class="form-cell label">Delivery Delay Reason, if applicable</div>
+                    <div class="form-cell label reason">Delivery Delay Reason (if applicable) : </div>
                     <div class="form-cell wide" colspan="7"></div>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Terms and Conditions -->
             <div class="terms-section">
@@ -821,20 +750,13 @@
             </div>
 
             <!-- Signature Section -->
-            <div class="signature-section">
-                <div>
-                    <div class="signature-box"></div>
-                    <div class="signature-content">Customer Signature & date</div>
-                </div>
-                <div>
-                    <div class="signature-box"></div>
-                    <div class="signature-content">Customer Advisor Signature & date</div>
-                </div>
-                <div>
-                    <div class="signature-box"></div>
-                    <div class="signature-content">Team Leader Signature & date</div>
-                </div>
-            </div>
+        <div class="signature-section digital-note">
+            <p>
+                <strong>Note:</strong> This is a digitally generated Booking Confirmation and Order Commitment form.
+                No physical signature or company seal is required.
+            </p>
+        </div>
+
         </div>
     </div>
 </body>

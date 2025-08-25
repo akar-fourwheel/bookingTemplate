@@ -22,9 +22,10 @@ const generateSimplePDF = async () => {
     await page.pdf({
         path: 'output.pdf', // <- PDF will be saved in project root
         format: 'A4',
-        scale : 0.78,
         printBackground: true,
+        scale : 0.82,
         margin: {
+            top:'5mm',
             bottom: '5mm',
             left: '5mm',
             right: '5mm'
